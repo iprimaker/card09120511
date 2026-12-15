@@ -72,7 +72,7 @@ async function saveImage() {
                 await navigator.share({
                     files: [file],
                     title: "アイプリカード",
-                    text: "アイプリカードメーカーにて作成されました"
+                    text: "アイプリカードメーカーにて作成されました。\n※こちらの画像は個人利用限定です。無断配布・販売等はご遠慮ください。"
                 });
 
                 return;
