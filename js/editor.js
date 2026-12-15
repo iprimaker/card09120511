@@ -218,7 +218,7 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
 
     // ---------- お知らせ ----------
-    const NEWS_VERSION = "2.17";
+    const NEWS_VERSION = "2.18";
 
     const newsButton =
         document.getElementById("newsButton");
