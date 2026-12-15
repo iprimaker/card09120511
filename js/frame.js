@@ -2,7 +2,7 @@ import { getCanvas } from "./canvas.js";
 import { sortLayers } from "./layer.js";
 import { getCurrentCardType } from "./config.js";
 import { updateTextStyle } from "./text.js";
-import { cloneCachedImage } from "./preload.js";
+import { cloneCachedImage, isKisekiReady } from "./preload.js";
 import { updateBuzzPowerForFrame } from "./buzzPower.js";
 import { updateAttributeForFrame } from "./attribute.js";
 
@@ -38,7 +38,8 @@ const FRAME_LIST = {
             { id: "frame3", name: "ゆうじょう（みどり）", path: "./assets/images/frames/flameB3_2.png" },
             { id: "frame4", name: "ゆうき（きいろ）", path: "./assets/images/frames/flameB4_2.png" },
             { id: "frame5", name: "じょうねつ（あか） ", path: "./assets/images/frames/flameB5_2.png" },
-            { id: "frame6", name: "きぼう（むらさき）", path: "./assets/images/frames/flameB6_2.png" }
+            { id: "frame6", name: "きぼう（むらさき）", path: "./assets/images/frames/flameB6_2.png" },
+            { id: "frame7", name: "きせき（しろ）", path: "./assets/images/frames/flameB7_2.png" }
         ],
 
         star4: [
@@ -165,7 +166,10 @@ function getCurrentFrameList(){
         return typeFrameList.star4 || typeFrameList.normal || [];
     }
 
-    return typeFrameList.normal || [];
+    const frames = typeFrameList.normal || [];
+    return config.type === "B"
+        ? frames.filter(frame => frame.id !== "frame7" || (rarityId === "star3" && isKisekiReady()))
+        : frames;
 }
 
 /* ===========================

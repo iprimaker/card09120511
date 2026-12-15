@@ -1,5 +1,5 @@
 import { startApp } from "./app.js";
-import { preloadImages } from "./preload.js";
+import { preloadImages, preloadKisekiImages } from "./preload.js";
 
 const PRELOAD_IMAGES = [
     // 背景素材
@@ -177,7 +177,10 @@ window.addEventListener("DOMContentLoaded", async () => {
             await document.fonts.ready;
         }
 
-        await preloadImages(PRELOAD_IMAGES);
+        await Promise.all([
+            preloadImages(PRELOAD_IMAGES),
+            preloadKisekiImages()
+        ]);
 
     }catch(error){
 

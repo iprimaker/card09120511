@@ -146,6 +146,19 @@ const BUZZ_POWER_LIST = {
                 { id: "buzz10", name: "1350", path: "./assets/images/buzz-power/B_kibou_1350.png" },
                 { id: "buzz11", name: "1400", path: "./assets/images/buzz-power/B_kibou_1400.png"}
             ],
+            frame7: [
+                { id: "buzz1", name: "900", path: "./assets/images/buzz-power/B_kiseki_900.png" },
+                { id: "buzz2", name: "950", path: "./assets/images/buzz-power/B_kiseki_950.png" },
+                { id: "buzz3", name: "1000", path: "./assets/images/buzz-power/B_kiseki_1000.png" },
+                { id: "buzz4", name: "1050", path: "./assets/images/buzz-power/B_kiseki_1050.png" },
+                { id: "buzz5", name: "1100", path: "./assets/images/buzz-power/B_kiseki_1100.png" },
+                { id: "buzz6", name: "1150", path: "./assets/images/buzz-power/B_kiseki_1150.png" },
+                { id: "buzz7", name: "1200", path: "./assets/images/buzz-power/B_kiseki_1200.png" },
+                { id: "buzz8", name: "1250", path: "./assets/images/buzz-power/B_kiseki_1250.png" },
+                { id: "buzz9", name: "1300", path: "./assets/images/buzz-power/B_kiseki_1300.png" },
+                { id: "buzz10", name: "1350", path: "./assets/images/buzz-power/B_kiseki_1350.png" },
+                { id: "buzz11", name: "1400", path: "./assets/images/buzz-power/B_kiseki_1400.png" }
+            ],
         },
 
         /*
