@@ -13,9 +13,9 @@ const CARD_WIDTH = 697;
 const CARD_HEIGHT = 1016;
 
 const BACKGROUND_LIST = [
-    { id: "background1", name: "ひみつ ★2", path: "./backA1_1.png" },
-    { id: "background2", name: "ひみつ ★3", path: "./backA1.png" },
-    { id: "background3", name: "おねがい", path: "./backB2.png" }
+    { id: "background1", name: "ひみつ ★2", path: "./assets/images/backgrounds/backA1_1.png" },
+    { id: "background2", name: "ひみつ ★3", path: "./assets/images/backgrounds/backA1.png" },
+    { id: "background3", name: "おねがい", path: "./assets/images/backgrounds/backB2.png" }
 ];
 
 export function initImages(){

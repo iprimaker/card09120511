@@ -1,11 +1,11 @@
 @font-face{
     font-family:"A_NameFont";
-    src:url("./font_A_name.ttf") format("truetype");
+    src:url("../assets/fonts/font_A_name.ttf") format("truetype");
 }
 
 @font-face{
     font-family:"A_CostumeFont";
-    src:url("./font_A_costume.ttf") format("truetype");
+    src:url("../assets/fonts/font_A_costume.ttf") format("truetype");
 }
 
 *{

@@ -19,35 +19,35 @@ const CARD_HEIGHT = 1016;
 const FRAME_LIST = {
     A: {
         normal: [
-            { id: "frame1", name: "うた（あお）", path: "./flameA1.png" },
-            { id: "frame2", name: "ダンス（あか）", path: "./flameA2.png" },
-            { id: "frame3", name: "ファッション（きいろ）", path: "./flameA3.png" }
+            { id: "frame1", name: "うた（あお）", path: "./assets/images/frames/flameA1.png" },
+            { id: "frame2", name: "ダンス（あか）", path: "./assets/images/frames/flameA2.png" },
+            { id: "frame3", name: "ファッション（きいろ）", path: "./assets/images/frames/flameA3.png" }
         ],
 
         star4: [
-            { id: "frame1", name: "うた（あお）", path: "./flameA1_4.png" },
-            { id: "frame2", name: "ダンス（あか）", path: "./flameA2_4.png" },
-            { id: "frame3", name: "ファッション（きいろ）", path: "./flameA3_4.png" }
+            { id: "frame1", name: "うた（あお）", path: "./assets/images/frames/flameA1_4.png" },
+            { id: "frame2", name: "ダンス（あか）", path: "./assets/images/frames/flameA2_4.png" },
+            { id: "frame3", name: "ファッション（きいろ）", path: "./assets/images/frames/flameA3_4.png" }
         ]
     },
 
     B: {
         normal: [
-            { id: "frame1", name: "すき（ピンク）", path: "./flameB1_2.png" },
-            { id: "frame2", name: "ゆめ（あお）", path: "./flameB2_2.png" },
-            { id: "frame3", name: "ゆうじょう（みどり）", path: "./flameB3_2.png" },
-            { id: "frame4", name: "ゆうき（きいろ）", path: "./flameB4_2.png" },
-            { id: "frame5", name: "じょうねつ（あか） ", path: "./flameB5_2.png" },
-            { id: "frame6", name: "きぼう（むらさき）", path: "./flameB6_2.png" }
+            { id: "frame1", name: "すき（ピンク）", path: "./assets/images/frames/flameB1_2.png" },
+            { id: "frame2", name: "ゆめ（あお）", path: "./assets/images/frames/flameB2_2.png" },
+            { id: "frame3", name: "ゆうじょう（みどり）", path: "./assets/images/frames/flameB3_2.png" },
+            { id: "frame4", name: "ゆうき（きいろ）", path: "./assets/images/frames/flameB4_2.png" },
+            { id: "frame5", name: "じょうねつ（あか） ", path: "./assets/images/frames/flameB5_2.png" },
+            { id: "frame6", name: "きぼう（むらさき）", path: "./assets/images/frames/flameB6_2.png" }
         ],
 
         star4: [
-            { id: "frame1", name: "すき（ピンク）", path: "./flameB1_3.png" },
-            { id: "frame2", name: "ゆめ（あお）", path: "./flameB2_3.png" },
-            { id: "frame3", name: "ゆうじょう（みどり）", path: "./flameB3_3.png" },
-            { id: "frame4", name: "ゆうき（きいろ）", path: "./flameB4_3.png" },
-            { id: "frame5", name: "じょうねつ（あか） ", path: "./flameB5_3.png" },
-            { id: "frame6", name: "きぼう（むらさき） ", path: "./flameB6_3.png" }
+            { id: "frame1", name: "すき（ピンク）", path: "./assets/images/frames/flameB1_3.png" },
+            { id: "frame2", name: "ゆめ（あお）", path: "./assets/images/frames/flameB2_3.png" },
+            { id: "frame3", name: "ゆうじょう（みどり）", path: "./assets/images/frames/flameB3_3.png" },
+            { id: "frame4", name: "ゆうき（きいろ）", path: "./assets/images/frames/flameB4_3.png" },
+            { id: "frame5", name: "じょうねつ（あか） ", path: "./assets/images/frames/flameB5_3.png" },
+            { id: "frame6", name: "きぼう（むらさき） ", path: "./assets/images/frames/flameB6_3.png" }
         ]
     }
 };

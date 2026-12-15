@@ -7,19 +7,19 @@ let attributeObject = null;
 let attributeRequestId = 0;
 
 const NORMAL_ATTRIBUTE_BY_FRAME = {
-    frame1: "./attributeA_1.png", // うた
-    frame2: "./attributeA_2.png", // ダンス
-    frame3: "./attributeA_3.png"  // ファッション
+    frame1: "./assets/images/attributes/attributeA_1.png", // うた
+    frame2: "./assets/images/attributes/attributeA_2.png", // ダンス
+    frame3: "./assets/images/attributes/attributeA_3.png"  // ファッション
 };
 
 const STAR4_ATTRIBUTE_MAP = {
-    attribute4: "./attributeA2_4.png",
-    attribute5: "./attributeA2_5.png",
-    attribute6: "./attributeA2_6.png",
-    attribute7: "./attributeA2_7.png",
-    attribute8: "./attributeA2_8.png",
-    attribute9: "./attributeA2_9.png",
-    attribute10: "./attributeA2_10.png"
+    attribute4: "./assets/images/attributes/attributeA2_4.png",
+    attribute5: "./assets/images/attributes/attributeA2_5.png",
+    attribute6: "./assets/images/attributes/attributeA2_6.png",
+    attribute7: "./assets/images/attributes/attributeA2_7.png",
+    attribute8: "./assets/images/attributes/attributeA2_8.png",
+    attribute9: "./assets/images/attributes/attributeA2_9.png",
+    attribute10: "./assets/images/attributes/attributeA2_10.png"
 };
 
 const ATTRIBUTE_LIST = {
@@ -32,37 +32,37 @@ const ATTRIBUTE_LIST = {
         {
             id: "attribute4",
             name: "ネオン（バズリウム）",
-            path: "./attributeA_4.png"
+            path: "./assets/images/attributes/attributeA_4.png"
         },
         {
             id: "attribute5",
             name: "ジュエル（バズリウム）",
-            path: "./attributeA_5.png"
+            path: "./assets/images/attributes/attributeA_5.png"
         },
         {
             id: "attribute6",
             name: "スペース（バズリウム）",
-            path: "./attributeA_6.png"
+            path: "./assets/images/attributes/attributeA_6.png"
         },
         {
             id: "attribute7",
             name: "アニマル（バズリウム）",
-            path: "./attributeA_7.png"
+            path: "./assets/images/attributes/attributeA_7.png"
         },
         {
             id: "attribute8",
             name: "フラワー（バズリウム）",
-            path: "./attributeA_8.png"
+            path: "./assets/images/attributes/attributeA_8.png"
         },
         {
             id: "attribute9",
             name: "メロディ（バズリウム）",
-            path: "./attributeA_9.png"
+            path: "./assets/images/attributes/attributeA_9.png"
         },
         {
             id: "attribute10",
             name: "プリンセス（バズリウム）",
-            path: "./attributeA_10.png"
+            path: "./assets/images/attributes/attributeA_10.png"
         }
     ],
 
