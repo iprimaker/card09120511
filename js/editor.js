@@ -8,30 +8,30 @@ const PRELOAD_IMAGES = [
     "./assets/images/backgrounds/backB2.png",
 
     // フレーム素材：ひみつ
-    "./assets/images/frames/flameA1.png",
-    "./assets/images/frames/flameA2.png",
-    "./assets/images/frames/flameA3.png",
+    "./assets/images/frames/frameA1.png",
+    "./assets/images/frames/frameA2.png",
+    "./assets/images/frames/frameA3.png",
 
     // フレーム素材：ひみつ（★4）
-　　"./assets/images/frames/flameA1_4.png",
-　　"./assets/images/frames/flameA2_4.png",
-　　"./assets/images/frames/flameA3_4.png",
+　　"./assets/images/frames/frameA1_4.png",
+　　"./assets/images/frames/frameA2_4.png",
+　　"./assets/images/frames/frameA3_4.png",
 
     // フレーム素材：おねがい
-    "./assets/images/frames/flameB1_2.png",
-    "./assets/images/frames/flameB2_2.png",
-    "./assets/images/frames/flameB3_2.png",
-    "./assets/images/frames/flameB4_2.png",
-    "./assets/images/frames/flameB5_2.png",
-    "./assets/images/frames/flameB6_2.png",
+    "./assets/images/frames/frameB1_2.png",
+    "./assets/images/frames/frameB2_2.png",
+    "./assets/images/frames/frameB3_2.png",
+    "./assets/images/frames/frameB4_2.png",
+    "./assets/images/frames/frameB5_2.png",
+    "./assets/images/frames/frameB6_2.png",
 
      // フレーム素材：おねがい(★４）
-    "./assets/images/frames/flameB1_3.png",
-    "./assets/images/frames/flameB2_3.png",
-    "./assets/images/frames/flameB3_3.png",
-    "./assets/images/frames/flameB4_3.png",
-    "./assets/images/frames/flameB5_3.png",
-    "./assets/images/frames/flameB6_3.png",
+    "./assets/images/frames/frameB1_3.png",
+    "./assets/images/frames/frameB2_3.png",
+    "./assets/images/frames/frameB3_3.png",
+    "./assets/images/frames/frameB4_3.png",
+    "./assets/images/frames/frameB5_3.png",
+    "./assets/images/frames/frameB6_3.png",
     
     // レアリティ素材：ひみつ
     "./assets/images/rarity/A_rank2.png",

@@ -2,9 +2,12 @@ const imageCache = new Map();
 
 const PRELOAD_TIMEOUT = 20000;
 
-// きせき（★3）は全素材が揃った場合のみ有効化する。
-const KISEKI_PATHS = [
-    "./assets/images/frames/flameB7_2.png",
+// きせきは各レアリティのフレームと共通バズパワーが揃った場合のみ有効化する。
+const KISEKI_FRAMES = {
+    star3: "./assets/images/frames/frameB7_2.png",
+    star4: "./assets/images/frames/frameB7_3.png"
+};
+const KISEKI_BUZZ_PATHS = [
     "./assets/images/buzz-power/B_kiseki_900.png",
     "./assets/images/buzz-power/B_kiseki_950.png",
     "./assets/images/buzz-power/B_kiseki_1000.png",
@@ -17,22 +20,28 @@ const KISEKI_PATHS = [
     "./assets/images/buzz-power/B_kiseki_1350.png",
     "./assets/images/buzz-power/B_kiseki_1400.png"
 ];
-let kisekiReady = false;
+const kisekiReady = new Set();
 
-export function isKisekiReady(){
-    return kisekiReady;
+export function isKisekiReady(rarityId = "star3"){
+    return kisekiReady.has(rarityId);
 }
 
 export async function preloadKisekiImages(){
     let timer;
     try{
+        const paths = [...Object.values(KISEKI_FRAMES), ...KISEKI_BUZZ_PATHS];
         const images = await Promise.race([
-            Promise.all(KISEKI_PATHS.map(path => preloadSingleImage(path))),
+            Promise.all(paths.map(path => preloadSingleImage(path))),
             new Promise(resolve => { timer = setTimeout(() => resolve(null), 5000); })
         ]);
-        if(!images || images.some(img => !img)) return;
-        KISEKI_PATHS.forEach((path, index) => imageCache.set(path, images[index]));
-        kisekiReady = true;
+        if(!images) return;
+        paths.forEach((path, index) => {
+            if(images[index]) imageCache.set(path, images[index]);
+        });
+        if(!KISEKI_BUZZ_PATHS.every(path => imageCache.has(path))) return;
+        for(const [rarityId, path] of Object.entries(KISEKI_FRAMES)){
+            if(imageCache.has(path)) kisekiReady.add(rarityId);
+        }
     }catch(error){
         console.warn("きせき素材は未準備です", error);
     }finally{

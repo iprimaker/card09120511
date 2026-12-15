@@ -19,36 +19,37 @@ const CARD_HEIGHT = 1016;
 const FRAME_LIST = {
     A: {
         normal: [
-            { id: "frame1", name: "うた（あお）", path: "./assets/images/frames/flameA1.png" },
-            { id: "frame2", name: "ダンス（あか）", path: "./assets/images/frames/flameA2.png" },
-            { id: "frame3", name: "ファッション（きいろ）", path: "./assets/images/frames/flameA3.png" }
+            { id: "frame1", name: "うた（あお）", path: "./assets/images/frames/frameA1.png" },
+            { id: "frame2", name: "ダンス（あか）", path: "./assets/images/frames/frameA2.png" },
+            { id: "frame3", name: "ファッション（きいろ）", path: "./assets/images/frames/frameA3.png" }
         ],
 
         star4: [
-            { id: "frame1", name: "うた（あお）", path: "./assets/images/frames/flameA1_4.png" },
-            { id: "frame2", name: "ダンス（あか）", path: "./assets/images/frames/flameA2_4.png" },
-            { id: "frame3", name: "ファッション（きいろ）", path: "./assets/images/frames/flameA3_4.png" }
+            { id: "frame1", name: "うた（あお）", path: "./assets/images/frames/frameA1_4.png" },
+            { id: "frame2", name: "ダンス（あか）", path: "./assets/images/frames/frameA2_4.png" },
+            { id: "frame3", name: "ファッション（きいろ）", path: "./assets/images/frames/frameA3_4.png" }
         ]
     },
 
     B: {
         normal: [
-            { id: "frame1", name: "すき（ピンク）", path: "./assets/images/frames/flameB1_2.png" },
-            { id: "frame2", name: "ゆめ（あお）", path: "./assets/images/frames/flameB2_2.png" },
-            { id: "frame3", name: "ゆうじょう（みどり）", path: "./assets/images/frames/flameB3_2.png" },
-            { id: "frame4", name: "ゆうき（きいろ）", path: "./assets/images/frames/flameB4_2.png" },
-            { id: "frame5", name: "じょうねつ（あか） ", path: "./assets/images/frames/flameB5_2.png" },
-            { id: "frame6", name: "きぼう（むらさき）", path: "./assets/images/frames/flameB6_2.png" },
-            { id: "frame7", name: "きせき（しろ）", path: "./assets/images/frames/flameB7_2.png" }
+            { id: "frame1", name: "すき（ピンク）", path: "./assets/images/frames/frameB1_2.png" },
+            { id: "frame2", name: "ゆめ（あお）", path: "./assets/images/frames/frameB2_2.png" },
+            { id: "frame3", name: "ゆうじょう（みどり）", path: "./assets/images/frames/frameB3_2.png" },
+            { id: "frame4", name: "ゆうき（きいろ）", path: "./assets/images/frames/frameB4_2.png" },
+            { id: "frame5", name: "じょうねつ（あか） ", path: "./assets/images/frames/frameB5_2.png" },
+            { id: "frame6", name: "きぼう（むらさき）", path: "./assets/images/frames/frameB6_2.png" },
+            { id: "frame7", name: "きせき（しろ）", path: "./assets/images/frames/frameB7_2.png" }
         ],
 
         star4: [
-            { id: "frame1", name: "すき（ピンク）", path: "./assets/images/frames/flameB1_3.png" },
-            { id: "frame2", name: "ゆめ（あお）", path: "./assets/images/frames/flameB2_3.png" },
-            { id: "frame3", name: "ゆうじょう（みどり）", path: "./assets/images/frames/flameB3_3.png" },
-            { id: "frame4", name: "ゆうき（きいろ）", path: "./assets/images/frames/flameB4_3.png" },
-            { id: "frame5", name: "じょうねつ（あか） ", path: "./assets/images/frames/flameB5_3.png" },
-            { id: "frame6", name: "きぼう（むらさき） ", path: "./assets/images/frames/flameB6_3.png" }
+            { id: "frame1", name: "すき（ピンク）", path: "./assets/images/frames/frameB1_3.png" },
+            { id: "frame2", name: "ゆめ（あお）", path: "./assets/images/frames/frameB2_3.png" },
+            { id: "frame3", name: "ゆうじょう（みどり）", path: "./assets/images/frames/frameB3_3.png" },
+            { id: "frame4", name: "ゆうき（きいろ）", path: "./assets/images/frames/frameB4_3.png" },
+            { id: "frame5", name: "じょうねつ（あか） ", path: "./assets/images/frames/frameB5_3.png" },
+            { id: "frame6", name: "きぼう（むらさき） ", path: "./assets/images/frames/frameB6_3.png" },
+            { id: "frame7", name: "きせき（しろ）", path: "./assets/images/frames/frameB7_3.png" }
         ]
     }
 };
@@ -162,13 +163,11 @@ function getCurrentFrameList(){
         return [];
     }
 
-    if(rarityId === "star4"){
-        return typeFrameList.star4 || typeFrameList.normal || [];
-    }
-
-    const frames = typeFrameList.normal || [];
+    const frames = rarityId === "star4"
+        ? typeFrameList.star4 || typeFrameList.normal || []
+        : typeFrameList.normal || [];
     return config.type === "B"
-        ? frames.filter(frame => frame.id !== "frame7" || (rarityId === "star3" && isKisekiReady()))
+        ? frames.filter(frame => frame.id !== "frame7" || isKisekiReady(rarityId))
         : frames;
 }
 
