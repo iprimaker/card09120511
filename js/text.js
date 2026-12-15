@@ -568,6 +568,8 @@ function drawNameA(text, style){
 
         stroke: style.stroke || null,
         strokeWidth: style.strokeWidth || 0,
+        paintFirst: "stroke",
+        strokeLineJoin: style.strokeLineJoin || "round",
 
         scaleX: style.scaleX ?? 1,
         scaleY: style.scaleY ?? 1,
@@ -654,6 +656,8 @@ function drawLetters({ oldLetters, text, style, path, maxLength }){
 
             stroke: style.stroke || null,
             strokeWidth: style.strokeWidth || 0,
+            paintFirst: "stroke",
+            strokeLineJoin: style.strokeLineJoin || "round",
 
             scaleX: style.scaleX ?? 1,
             scaleY: style.scaleY ?? 1,
