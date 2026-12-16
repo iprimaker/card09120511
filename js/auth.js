@@ -1,4 +1,4 @@
-import { AUTH_CONFIG as config } from "./auth-config.js";
+import { AUTH_CONFIG as config } from "./auth-config.js?v=20261216-3";
 const screen = document.getElementById("authScreen");
 const root = document.getElementById("editorRoot");
 const dots = document.getElementById("authDots");
@@ -58,7 +58,7 @@ async function unlock(){
             loadResource("link",{rel:"stylesheet",href:"./css/editor.css"}),
             loadResource("script",{src:"https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"})
         ]);
-        const {initializeEditor}=await import("./editor.js");
+        const {initializeEditor}=await import("./editor.js?v=20261216-3");
         root.hidden=false;
         root.removeAttribute("inert");
         screen.classList.add("closing");
@@ -76,7 +76,7 @@ function verify(){
     if(pin===config.passcode){
         failures=0;lockedUntil=0;storeAttempts();
         write("session",{version:config.version,expires:Date.now()+config.sessionHours*3600000});
-        pin="";unlock();return;
+        unlock();return;
     }
     failures++;pin="";
     if(failures>=config.maxAttempts)lockedUntil=Date.now()+config.lockoutSeconds*1000;
