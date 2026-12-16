@@ -70,9 +70,7 @@ async function saveImage() {
             if (navigator.canShare({ files: [file] })) {
 
                 await navigator.share({
-                    files: [file],
-                    title: "アイプリカード",
-                    text: "アイプリ風カードメーカーにて作成されました。"
+                    files: [file]
                 });
 
                 return;

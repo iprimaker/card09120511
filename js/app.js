@@ -17,7 +17,7 @@ import { initFrame } from "./frame.js";
 import { initAttribute } from "./attribute.js";
 import { initText } from "./text.js";
 import { initSerial } from "./serial.js";
-import { initSave } from "./save.js";
+import { initSave } from "./save.js?v=20261217-1";
 import { initReset } from "./reset.js";
 import { initBuzzPower } from "./buzzPower.js";
 import { sortLayers } from "./layer.js";

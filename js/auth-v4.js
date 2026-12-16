@@ -59,7 +59,7 @@ async function unlock(){
             loadResource("link",{rel:"stylesheet",href:"./css/editor.css"}),
             loadResource("script",{src:"https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"})
         ]);
-        const {initializeEditor}=await import("./editor.js?v=20261216-4");
+        const {initializeEditor}=await import("./editor.js?v=20261217-1");
         root.hidden=false;
         root.removeAttribute("inert");
         screen.classList.add("closing");
