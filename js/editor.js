@@ -167,7 +167,7 @@ const PRELOAD_IMAGES = [
     "./assets/images/buzz-power/B_yume_1400.png"
 ];
 
-window.addEventListener("DOMContentLoaded", async () => {
+export async function initializeEditor(){
 
     document.body.classList.add("isLoading");
 
@@ -287,7 +287,7 @@ window.addEventListener("DOMContentLoaded", async () => {
             );
         };
     }
-});
+}
 
 function openModal(modal){
 

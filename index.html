@@ -11,12 +11,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="./css/editor.css">
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <link rel="stylesheet" href="./css/auth.css">
+    <style>#authScreen[hidden],#editorRoot[hidden]{display:none!important}</style>
 </head>
 
 <body>
+<section id="authScreen" aria-labelledby="authTitle">
+  <div class="authCard">
+    <div class="authLock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></div>
+    <h1 id="authTitle">アイプリ風カードメーカー</h1>
+    <p class="authHint">パスコードを入力してください</p>
+    <div id="authDots" aria-label="0桁入力済み"><span></span><span></span><span></span><span></span></div>
+    <p id="authMessage" role="status" aria-live="polite"></p>
+    <div id="authKeys" aria-label="数字入力"><button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button><button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button><button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button><span></span><button type="button" data-key="0">0</button><button type="button" data-key="del" aria-label="1文字削除">⌫</button></div>
+    <button id="authSubmit" type="button" disabled>ロックを解除</button>
+    <p class="authDiscord">パスコードは専用Discordにてご確認ください。<br><a href="https://discord.gg/YMEVudPucF">専用Discordへ</a></p>
+  </div>
+</section>
+<div id="editorRoot" hidden inert>
     
     <div id="loadingScreen">
     <div class="loadingBox">
@@ -224,6 +236,8 @@
     <button id="resetButton" type="button" title="新規作成">新規</button>
 </div>
 
-<script type="module" src="./js/editor.js"></script>
+</div>
+<noscript>ご利用にはJavaScriptを有効にしてください。</noscript>
+<script type="module" src="./js/auth.js"></script>
 </body>
 </html>
