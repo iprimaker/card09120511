@@ -4,7 +4,6 @@ const root = document.getElementById("editorRoot");
 const dots = document.getElementById("authDots");
 const message = document.getElementById("authMessage");
 const keys = [...document.querySelectorAll("#authKeys button")];
-const submit = document.getElementById("authSubmit");
 const storageKey = "ipri-maker-auth:";
 const memory = {};
 let pin = "", starting = false, failures = 0, lockedUntil = 0;
@@ -30,7 +29,6 @@ function refresh(){
     dots.setAttribute("aria-label",pin.length+"桁入力済み");
     [...dots.children].forEach((dot,i)=>dot.classList.toggle("filled",i<pin.length));
     keys.forEach(key=>key.disabled=starting||remaining>0);
-    submit.disabled=starting||remaining>0||pin.length!==4;
     if(remaining)message.textContent="しばらくしてからお試しください（"+remaining+"秒）";
 }
 function input(key){
@@ -40,6 +38,7 @@ function input(key){
     else return;
     message.textContent="";
     refresh();
+    if(pin.length===4)verify();
 }
 function loadResource(tag,attrs){
     return new Promise((resolve,reject)=>{
@@ -88,12 +87,10 @@ function verify(){
     refresh();
 }
 keys.forEach(key=>key.addEventListener("click",()=>input(key.dataset.key)));
-submit.addEventListener("click",verify);
 document.addEventListener("keydown",event=>{
     if(starting||event.ctrlKey||event.metaKey||event.altKey)return;
     if(/^[0-9]$/.test(event.key)){event.preventDefault();input(event.key);}
     else if(event.key==="Backspace"){event.preventDefault();input("del");}
-    else if(event.key==="Enter"&&document.activeElement?.tagName!=="BUTTON"&&document.activeElement?.tagName!=="A"){event.preventDefault();verify();}
 });
 const session=read("session");
 if(!config.enabled||(session?.version===config.version&&session.expires>Date.now()))unlock();
