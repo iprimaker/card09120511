@@ -1,4 +1,4 @@
-import { startApp } from "./app.js?v=20261217-1";
+import { startApp } from "./app.js?v=20261217-2";
 import { preloadImages, preloadKisekiImages } from "./preload.js";
 
 const PRELOAD_IMAGES = [

@@ -12,7 +12,33 @@ export function initSave() {
         return;
     }
 
-    saveButton.onclick = saveImage;
+    saveButton.onclick = () => {
+        if (saving) return;
+        const message = "作成したカードは個人でお楽しみください。\nX（旧Twitter）などのSNSへの投稿や、インターネット上での公開はお控えください。";
+        if (typeof HTMLDialogElement === "undefined" || typeof HTMLDialogElement.prototype.showModal !== "function") {
+            if (window.confirm(message)) void saveImage();
+            return;
+        }
+        let dialog = document.getElementById("saveNoticeDialog");
+        if (!dialog) {
+            dialog = document.createElement("dialog");
+            dialog.id = "saveNoticeDialog";
+            dialog.setAttribute("aria-labelledby", "saveNoticeTitle");
+            dialog.setAttribute("aria-describedby", "saveNoticeMessage");
+            dialog.innerHTML = '<h2 id="saveNoticeTitle">保存前のご確認</h2><div id="saveNoticeMessage"><p>作成したカードは個人でお楽しみください。</p><p>X（旧Twitter）などのSNSへの投稿や、インターネット上での公開はお控えください。</p></div><div class="saveNoticeActions"><button type="button" id="saveNoticeCancel" autofocus>キャンセル</button><button type="button" id="saveNoticeConfirm">確認して保存</button></div>';
+            const style = document.createElement("style");
+            style.textContent = "#saveNoticeDialog{box-sizing:border-box;width:min(420px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:auto;padding:24px;border:0;border-radius:20px;background:#fff;color:#444;box-shadow:0 20px 50px rgba(0,0,0,.22);text-align:center}#saveNoticeDialog::backdrop{background:rgba(0,0,0,.45)}#saveNoticeDialog h2{margin:0 0 16px;font-size:19px;line-height:1.5}#saveNoticeMessage p{margin:0 0 12px;font-size:14px;line-height:1.8}#saveNoticeDialog .saveNoticeActions{display:flex;gap:10px;margin-top:20px}#saveNoticeDialog button{flex:1;min-width:0;min-height:44px;padding:10px 6px;border:1px solid #e5dfe4;border-radius:12px;background:#f7f5f6;color:#514650;font:inherit;font-size:14px;font-weight:700;cursor:pointer}#saveNoticeDialog #saveNoticeConfirm{background:#c94b79;border-color:#c94b79;color:#fff}#saveNoticeDialog button:focus-visible{outline:3px solid #9c4380;outline-offset:2px}";
+            document.head.appendChild(style);
+            document.body.appendChild(dialog);
+            dialog.querySelector("#saveNoticeCancel").onclick = () => dialog.close();
+            dialog.querySelector("#saveNoticeConfirm").onclick = () => {
+                if (!dialog.open || saving) return;
+                dialog.close();
+                void saveImage();
+            };
+        }
+        if (!dialog.open) dialog.showModal();
+    };
 }
 
 async function saveImage() {
