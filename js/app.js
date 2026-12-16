@@ -20,6 +20,7 @@ import { initSerial } from "./serial.js";
 import { initSave } from "./save.js";
 import { initReset } from "./reset.js";
 import { initBuzzPower } from "./buzzPower.js";
+import { sortLayers } from "./layer.js";
 
 import {
     getCurrentCardType,
@@ -90,8 +91,40 @@ function buildEditor(){
     initText();
     initSerial();
     initBuzzPower();
+    initWatermark();
 
     resizePreview();
+}
+
+function initWatermark(){
+    const canvas = getCanvas();
+    if(!canvas) return;
+    canvas.getObjects().filter(obj => obj.layerType === "watermark")
+        .forEach(obj => canvas.remove(obj));
+    const watermark = new fabric.Text("IPRI Card Maker", {
+        left: CARD_WIDTH - 9,
+        top: CARD_HEIGHT - 8,
+        originX: "right",
+        originY: "bottom",
+        fontFamily: "Arial",
+        fontSize: 10,
+        fontWeight: "normal",
+        fill: "#FFFFFF",
+        opacity: 0.65,
+        shadow: new fabric.Shadow({
+            color: "rgba(0,0,0,0.28)",
+            blur: 1,
+            offsetX: 0,
+            offsetY: 0.5
+        }),
+        selectable: false,
+        evented: false,
+        hasControls: false,
+        hasBorders: false
+    });
+    watermark.layerType = "watermark";
+    canvas.add(watermark);
+    sortLayers();
 }
 
 function captureEditorState(){
